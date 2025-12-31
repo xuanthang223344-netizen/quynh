@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời Chúc Đặc Biệt Cho Quỳnh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FFD700; /* Vàng */
+            --secondary-color: #FFFFFF; /* Trắng */
+            --text-color-dark: #333;
+            --background-start: #f8f8f8;
+            --background-fireworks: #000033; /* Xanh đen */
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-color-dark);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            transition: background-color 1s ease-in-out;
+        }
+
+        /* Trạng thái ban đầu */
+        body.initial {
+            background-color: var(--background-start);
+        }
+
+        /* Trạng thái pháo hoa */
+        body.fireworks-active {
+            background-color: var(--background-fireworks);
+            color: var(--secondary-color);
+        }
+
+        .initial-content {
+            z-index: 10;
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+
+        .initial-content.hidden {
+            opacity: 0;
+            transform: translateY(-50px);
+            pointer-events: none; /* Không thể tương tác khi ẩn */
+        }
+
+        #fireworks-button {
+            padding: 15px 30px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--secondary-color);
+            background-image: linear-gradient(45deg, #FF6F61, #FFC107);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse 1.5s infinite;
+        }
+
+        #fireworks-button:hover {
+            background-image: linear-gradient(45deg, #FFC107, #FF6F61);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+            transform: translateY(-3px);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .fireworks-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.5s ease-in-out, visibility 1.5s ease-in-out;
+            z-index: 5;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .fireworks-content.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .fireworks-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .fireworks-background video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            opacity: 0.7; /* Làm mờ video một chút */
+        }
+
+        .fireworks-background img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.7; /* Làm mờ hình ảnh một chút */
+            display: none; /* Ban đầu ẩn, chỉ dùng khi video không tải được */
+        }
+
+        h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5em;
+            color: var(--primary-color);
+            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.7);
+            margin-bottom: 20px;
+            animation: fadeInScale 2s ease-out;
+        }
+
+        p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 2.5s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+        p:nth-of-type(2) { animation-delay: 1s; }
+        p:nth-of-type(3) { animation-delay: 1.5s; }
+        p:nth-of-type(4) { animation-delay: 2s; }
+        p:last-of-type { animation-delay: 2.5s; font-size: 2em; font-weight: bold; }
+
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pháo hoa JS */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: yellow;
+            border-radius: 50%;
+            box-shadow: 0 0 10px yellow;
+            animation: explode 1s forwards;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(20); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #fireworks-button {
+                font-size: 1.2em;
+                padding: 12px 25px;
+            }
+            h2 {
+                font-size: 2.5em;
+            }
+            p {
+                font-size: 1.2em;
+            }
+            p:last-of-type {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body class="initial">
+    <div class="initial-content" id="initialContent">
+        <button id="fireworks-button">Ấn vào đây!</button>
+    </div>
+
+    <div class="fireworks-content" id="fireworksContent">
+        <div class="fireworks-background">
+            <!-- Video pháo hoa -->
+            <video id="fireworksVideo" autoplay loop muted playsinline>
+                <source src="https://app.agnes-ai.com/gcs-agnes-aigc/m17_videos-watermarks/water-cgt-20260101000208-6brtb.mp4" type="video/mp4">
+                <!-- Fallback image nếu video không tải được -->
+                <img src="https://app.agnes-ai.com/gcs-agnes-aigc/self-m11-watermarks/water-1767196942-17671968.png" alt="Pháo hoa lấp lánh">
+            </video>
+        </div>
+        <h2>Chúc mừng năm mới!</h2>
+        <p>Chúc em Quỳnh và gia đình hạnh phúc.</p>
+        <p>Chúc Quỳnh năm mới mãi yêu anh nhiều nhé.</p>
+        <p>Chúc em sức khỏe, chúc em những điều tuyệt vời nhất để đi cùng anh đến cuối nhé.</p>
+        <p>Mình cùng nhau cố gắng em nhé!</p>
+    </div>
+
+    <script>
+        document.getElementById('fireworks-button').addEventListener('click', function() {
+            // Ẩn nội dung ban đầu
+            document.getElementById('initialContent').classList.add('hidden');
+            document.body.classList.remove('initial');
+
+            // Hiển thị nội dung pháo hoa và kích hoạt hiệu ứng
+            setTimeout(function() {
+                document.body.classList.add('fireworks-active');
+                document.getElementById('fireworksContent').classList.add('visible');
+
+                // Tăng cường hiệu ứng pháo hoa bằng JS (tùy chọn)
+                startFireworksJS();
+            }, 500); // Chờ một chút để hiệu ứng ẩn hiện mượt mà
+        });
+
+        // Fallback cho video nếu không tải được
+        document.getElementById('fireworksVideo').addEventListener('error', function() {
+            this.style.display = 'none'; // Ẩn video
+            this.nextElementSibling.style.display = 'block'; // Hiển thị ảnh thay thế
+        });
+
+        function startFireworksJS() {
+            const numFireworks = 50; // Số lượng pháo hoa nhỏ
+            const colors = ['#FFD700', '#FF6347', '#ADFF2F', '#87CEEB', '#FF1493'];
+
+            function createFirework() {
+                const firework = document.createElement('div');
+                firework.classList.add('firework');
+                firework.style.left = Math.random() * 100 + 'vw';
+                firework.style.bottom = Math.random() * 10 + '%'; // Bắt đầu từ phía dưới màn hình
+                firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.animationDelay = Math.random() * 2 + 's'; // Delay ngẫu nhiên
+                firework.style.animationDuration = Math.random() * 1.5 + 1.5 + 's'; // Thời gian nổ ngẫu nhiên
+                document.getElementById('fireworksContent').appendChild(firework);
+
+                firework.addEventListener('animationend', () => {
+                    firework.remove();
+                });
+            }
+
+            // Tạo pháo hoa liên tục
+            setInterval(createFirework, 300); // Tạo pháo hoa mỗi 300ms
+        }
+    </script>
+</body>
+</html>
